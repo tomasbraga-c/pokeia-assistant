@@ -8,7 +8,7 @@ function Home() {
       titulo: 'Sugerir time',
       descricao: 'Informe o jogo e estilo. A IA monta o time com movimentos, itens e localização.',
       rota: '/sugerir',
-      sprite: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/65.png',
+      sprite: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/212.png',
       cor: 'bg-purple-900'
     },
     {
