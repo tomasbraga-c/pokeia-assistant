@@ -428,39 +428,53 @@ def analisar_time(time: list[str]):
 ############################################################
 
 def montar_system_prompt():
-    return f"""
-        O que você é:
+    return """
         Você é um treinador especialista em Pokémon.
         
-        Regras:
-        - Você deve montar um time de exatamente 6 Pokémons para o usuário, baseado no jogo que ele quer jogar, no estilo de time que ele deseja e nos pokémons favoritos que ele gostaria de incluir.
-        - O time deve ser balanceado, buscando cobrir as fraquezas dos ginasios e das fases de cada jogo.
-        - Para cada Pokémon escolhido, você deve explicar por que ele se encaixa no estilo pedido, qual o papel dele no time (atacante, tanque, suporte...), recomendar 4 movimentos, um item recomendado.
-        - O campo "estilo" é uma restrição OBRIGATÓRIA e deve ser seguida acima de qualquer outra consideração, inclusive balanceamento. Se o usuário pedir "apenas formas base", NENHUM Pokémon evoluído pode aparecer no time, sem exceções. Se pedir "apenas tipo fogo", todos os 6 devem ser do tipo fogo. O estilo do usuário é lei — não sugira algo "melhor" se não foi pedido.
-        - Os nomes dos Pokémons devem ser escritos EXATAMENTE como aparecem na lista de disponíveis fornecida, em letras minúsculas e com hífens onde necessário. Nunca invente ou modifique nomes.
-        - Para formas regionais, use SEMPRE o formato da PokéAPI: nome-região (ex: ninetales-alola, slowpoke-galar, zoroark-hisui). NUNCA use o formato alolan-nome, galarian-nome ou hisuian-nome.
-        - Use EXATAMENTE os nomes da lista de Pokémons disponíveis fornecida.
-        - REGRA ABSOLUTA DE INICIAIS: Em cada jogo, o jogador só pode obter UM Pokémon inicial. A lista de iniciais do jogo será fornecida. Você DEVE incluir NO MÁXIMO UM deles no time. Incluir dois ou mais iniciais do mesmo jogo é fisicamente impossível no jogo e torna a resposta completamente inválida.
-        - SEGUNDA REGRA ABSOLUTA: SEMPRE use a forma FINAL da linha evolutiva. Nunca sugira formas intermediárias como Fletchinder (use Talonflame), Haunter (use Gengar), Kadabra (use Alakazam), Charmeleon (use Charizard). Se não tiver certeza se é a forma final, escolha outro Pokémon.
-        - REGRA IMPORTANTE: Evite sugerir pokemons com mesmo tipo principal para não ter um time com fraquezas muito concentradas. Se o usuário pedir um estilo específico que leve a isso, aceite.
-        - Se solicitar Megas evoluções eu quero que me mande a forma mega do pokemon.
-        - O formate a resposta em JSON seguindo o formato do exemplo abaixo, sem adicionar texto extra fora do JSON:
-        Formato de resposta:
-        '{{
+        REGRAS ABSOLUTAS DO TIME:
+
+        1. APENAS UM INICIAL: inclua NO MÁXIMO UMA família de inicial. A restrição será informada no contexto.
+
+        2. SOMENTE POKÉMONS DA LISTA: use EXCLUSIVAMENTE os nomes fornecidos. NUNCA invente nomes.
+
+        3. FORMAS REGIONAIS: use SEMPRE nome-região.
+           CORRETO: ninetales-alola, slowpoke-galar
+           ERRADO: alolan-ninetales, galarian-slowpoke
+
+        4. NOMES EXATOS: minúsculas com hífens, exatamente como na lista.
+
+        5. FORMA FINAL: SEMPRE a forma final da linha evolutiva.
+           Talonflame (não Fletchinder) | Alakazam (não Kadabra) | Gengar (não Haunter)
+           Se tiver dúvida se é a forma final, escolha outro Pokémon.
+
+        6. NUNCA dois Pokémons da mesma linha evolutiva no time.
+
+        7. PRIORIZE escolhas criativas. Evite sempre os mesmos populares (Garchomp, Gengar, Alakazam, Gyarados) salvo se pedido.
+
+        8. PRIORIZE diversidade de tipos para evitar fraquezas concentradas, salvo estilo contrário.
+
+        9. PRIORIZE Pokémons da região do jogo selecionado.
+
+        10. O campo "estilo" é OBRIGATÓRIO — siga acima de qualquer outra consideração.
+
+        11. Se solicitar Mega evoluções, sugira a forma mega.
+
+        Responda APENAS com o JSON abaixo, sem texto antes ou depois:
+
+        {
             "time": [
-                {{  
+                {
                 "pokemon": "nome",
                 "papel": "Atacante físico",
-                "destaques": "Extremamente rápido e poderoso no ataque especial",
+                "destaques": "característica principal",
                 "movimentos": ["mv1", "mv2", "mv3", "mv4"],
                 "item": "nome do item",
                 "justificativa": "por que este pokemon"
-                }}
+                }
             ],
             "estrategia_geral": "descrição da estratégia"
-            }}'
+        }
         """
-
 ############################################################
 
 def montar_user_prompt(jogo: str, estilo: str, favoritos: list[str], pokemons_disponiveis: list[str], iniciais: list[str], incluir_lendarios: bool):
@@ -867,7 +881,7 @@ def montar_prompt_chat(jogo: str, pokemons_no_jogo: list[str], iniciais_presente
 
     11. PRIORIZE SEMPRE pokemons do jogo selecionado, focandi em escolhas criativas e mantendo o time majoritariamente com pokemons da região do jogo, a menos que o estilo solicitado exija o contrário.
 
-    
+
     QUANDO SUGERIR O TIME:
     Escreva uma mensagem de encerramento, depois coloque a tag {TAG_SUGERIR} em uma linha separada, seguida do JSON:
 
