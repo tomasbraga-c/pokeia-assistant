@@ -211,7 +211,7 @@ function Chat() {
           <h2 className="text-lg font-medium text-white mb-2">Time sugerido</h2>
           <p className="text-sm text-gray-400 mb-5">{resultado.time_sugerido?.estrategia_geral}</p>
 
-          <div className="grid grid-cols-3 gap-4 mb-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
             {resultado.time_sugerido?.time.map((pokemon) => (
               <div key={pokemon.pokemon} className="bg-gray-700 rounded-xl p-4 flex flex-col items-center text-center">
                 <img
@@ -257,7 +257,7 @@ function Chat() {
             ))}
           </div>
 
-          <div className="grid grid-cols-2 gap-4 border-t border-gray-700 pt-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-gray-700 pt-4">
             <div className="bg-gray-700 rounded-lg p-4">
               <p className="text-xs text-gray-400 mb-1">Maior fraqueza</p>
               <p className="text-lg font-medium capitalize text-white">{resultado.analise?.maior_fraqueza}</p>

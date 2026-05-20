@@ -65,7 +65,7 @@ function SugerirTime() {
       <div className="bg-gray-800 border border-gray-700 rounded-xl p-6 mb-6">
         <h2 className="text-lg font-medium mb-5 text-white">Configurar sugestão</h2>
 
-        <div className="grid grid-cols-2 gap-4 mb-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           <div className="flex flex-col gap-1">
             <label className="text-xs text-gray-400">Jogo</label>
             <input
@@ -158,7 +158,7 @@ function SugerirTime() {
           <h2 className="text-lg font-medium mb-2 text-white">Time sugerido</h2>
           <p className="text-sm text-gray-400 mb-5">{resultado.time_sugerido.estrategia_geral}</p>
 
-          <div className="grid grid-cols-3 gap-4 mb-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
             {resultado.time_sugerido.time.map((pokemon) => (
               <div key={pokemon.pokemon} className="bg-gray-700 rounded-xl p-4 flex flex-col items-center text-center">
                 <img
@@ -212,7 +212,7 @@ function SugerirTime() {
             ))}
           </div>
 
-          <div className="grid grid-cols-2 gap-4 border-t border-gray-700 pt-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-gray-700 pt-4">
             <div className="bg-gray-700 rounded-lg p-4">
               <p className="text-xs text-gray-400 mb-1">Maior fraqueza</p>
               <p className="text-lg font-medium capitalize text-white">{resultado.analise.maior_fraqueza}</p>

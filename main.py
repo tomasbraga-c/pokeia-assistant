@@ -863,6 +863,11 @@ def montar_prompt_chat(jogo: str, pokemons_no_jogo: list[str], iniciais_presente
 
     9. Se dois Pokémons do time já compartilham um tipo, o terceiro com esse tipo é PROIBIDO salvo pedido do usuário
 
+    10. PRIORIZE a diversidade de tipos para evitar fraquezas concentradas, a menos que o estilo solicitado exija o contrário.
+
+    11. PRIORIZE SEMPRE pokemons do jogo selecionado, focandi em escolhas criativas e mantendo o time majoritariamente com pokemons da região do jogo, a menos que o estilo solicitado exija o contrário.
+
+    
     QUANDO SUGERIR O TIME:
     Escreva uma mensagem de encerramento, depois coloque a tag {TAG_SUGERIR} em uma linha separada, seguida do JSON:
 
