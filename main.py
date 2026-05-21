@@ -231,7 +231,7 @@ def corrigir_forma_regional(nome: str, jogo: str) -> str:
     sufixo = SUFIXO_REGIONAL_POR_JOGO.get(jogo)
     if sufixo and not nome.endswith(sufixo):
         forma_regional = f"{nome}{sufixo}"
-        r = requests.get(f"https://pokeapi.co/api/v2/pokemon/{forma_regional}")
+        r = requests.get(f"https://pokeapi.co/api/v2/pokemon/{forma_regional}", timeout=10)
         if r.status_code == 200:
             return forma_regional
     return nome
@@ -241,7 +241,7 @@ def is_lendario(nome: str) -> bool:
     dados = buscar_dados_pokemon(nome)
     if dados is None:
         return False
-    r = requests.get(dados["species"]["url"])
+    r = requests.get(dados["species"]["url"], timeout=10)
     if r.status_code == 200:
         d = r.json()
         return d.get("is_legendary", False) or d.get("is_mythical", False)
@@ -257,7 +257,7 @@ def inicio():
 
 @app.get("/pokemon/{nome}")
 def busca_pokemon(nome: str):
-    resposta = requests.get(f"https://pokeapi.co/api/v2/pokemon/{nome.lower()}")
+    resposta = requests.get(f"https://pokeapi.co/api/v2/pokemon/{nome.lower()}", timeout=10)
 
     if resposta.status_code != 200:
         return {"erro": f"Pokemon, {nome} não encontrado"}
@@ -277,7 +277,7 @@ def busca_pokemon(nome: str):
 
 @app.get("/jogo/{nome}")
 def buscar_jogo(nome: str):
-    resposta = requests.get(f"https://pokeapi.co/api/v2/version/{nome.lower()}")
+    resposta = requests.get(f"https://pokeapi.co/api/v2/version/{nome.lower()}", timeout=10)
     
     if resposta.status_code != 200:
         return {"erro": f"Jogo '{nome}' não encontrado"}
@@ -299,7 +299,7 @@ def buscar_jogo(nome: str):
 
 @app.get("/pokedex/{nome}")
 def buscar_pokedex(nome: str):
-    resposta = requests.get(f"https://pokeapi.co/api/v2/pokedex/{nome.lower()}")
+    resposta = requests.get(f"https://pokeapi.co/api/v2/pokedex/{nome.lower()}", timeout=10)
     
     if resposta.status_code != 200:
         return {"erro": f"Pokédex '{nome}' não encontrada"}
@@ -318,7 +318,7 @@ def buscar_pokedex(nome: str):
 
 @app.get("/jogo/{nome}/pokemons")
 def buscar_pokemons_jg(nome:str):
-    resposta = requests.get(f"https://pokeapi.co/api/v2/version/{nome.lower()}")
+    resposta = requests.get(f"https://pokeapi.co/api/v2/version/{nome.lower()}", timeout=10)
 
     if resposta.status_code != 200:
         return {"erro": f"Jogo '{nome}' não encontrado"}
@@ -352,15 +352,15 @@ def buscar_pokemons_jg(nome:str):
 ############################################################
 
 def buscar_dados_pokemon(nome: str):
-    resposta = requests.get(f"https://pokeapi.co/api/v2/pokemon/{nome}")
+    resposta = requests.get(f"https://pokeapi.co/api/v2/pokemon/{nome}", timeout=10)
     if resposta.status_code == 200:
         return resposta.json()
 
-    especie = requests.get(f"https://pokeapi.co/api/v2/pokemon-species/{nome}")
+    especie = requests.get(f"https://pokeapi.co/api/v2/pokemon-species/{nome}", timeout=10)
     if especie.status_code == 200:
         for variety in especie.json().get("varieties", []):
             if variety["is_default"]:
-                r = requests.get(variety["pokemon"]["url"])
+                r = requests.get(variety["pokemon"]["url"], timeout=10)
                 if r.status_code == 200:
                     return r.json()
 
@@ -741,14 +741,22 @@ class RequestCompararTimes(BaseModel):
     time_b: list[str] 
 
 #############################################################
-
 def logica_comparar_times(time_a, time_b):
     matchups = []  
 
     for pokemon_b in time_b:
-        
-        resposta_b = requests.get(f"https://pokeapi.co/api/v2/pokemon/{pokemon_b.lower()}").json()
-        tipos_b = [t["type"]["name"] for t in resposta_b["types"]]
+        try:
+            resposta_b = requests.get(
+                f"https://pokeapi.co/api/v2/pokemon/{pokemon_b.lower()}",
+                timeout=10
+            )
+            if resposta_b.status_code != 200:
+                continue
+            dados_b = resposta_b.json()
+        except Exception:
+            continue
+            
+        tipos_b = [t["type"]["name"] for t in dados_b["types"]]
 
         fraquezas_b = []
         for tipo in tipos_b:
@@ -759,9 +767,18 @@ def logica_comparar_times(time_a, time_b):
         scores = {}
 
         for pokemon_a in time_a:
-            
-            resposta_a = requests.get(f"https://pokeapi.co/api/v2/pokemon/{pokemon_a.lower()}").json()
-            tipos_a = [t["type"]["name"] for t in resposta_a["types"]]
+            try:
+                resposta_a = requests.get(
+                    f"https://pokeapi.co/api/v2/pokemon/{pokemon_a.lower()}",
+                    timeout=10
+                )
+                if resposta_a.status_code != 200:
+                    continue
+                dados_a = resposta_a.json()
+            except Exception:
+                continue
+
+            tipos_a = [t["type"]["name"] for t in dados_a["types"]]
 
             score = 0
             for tipo in tipos_a:
@@ -778,7 +795,6 @@ def logica_comparar_times(time_a, time_b):
             "counters": top_counters if top_counters else [{"pokemon": "sem counter claro", "score": 0}]
         })
     return {"matchups": matchups}
-    
 
 #############################################################
 
