@@ -874,13 +874,13 @@ def montar_prompt_chat(jogo: str, pokemons_no_jogo: list[str], iniciais_presente
 
     6. NUNCA dois Pokémons da mesma linha evolutiva no time.
 
-    7. PRIORIZE escolhas criativas e menos óbvias. Evite sempre recorrer aos mesmos Pokémons populares (ex: Garchomp, Arcanine, Gengar, Alakazam, Gyarados, entre outros populares de outras regiões), salvo se o usuário os pedir ou se forem claramente os mais adequados para o estilo solicitado.
+    7. PRIORIZE escolhas criativas e menos óbvias. Evite sempre usar e recorrer aos mesmos Pokémons populares (ex: Garchomp, Arcanine, Gengar, Alakazam, Gyarados, entre outros populares de outras regiões), salvo se o usuário os pedir ou se forem claramente os mais adequados para o estilo solicitado. PRIORIZE SEMPRE a criatividade e os pokemons da região do jogo SELECIONADO, explorando opções interessantes dentro da lista disponível para o jogo.
 
     8. ANTES de sugerir qualquer Pokémon, verifique mentalmente: ele tem evoluções? Se sim, use SOMENTE a forma final. Se tiver qualquer dúvida se é a forma final, escolha outro Pokémon. PENSAR EM VOZ ALTA antes de montar o time, listando mentalmente as formas finais de cada candidato.
 
     9. Se dois Pokémons do time já compartilham um tipo, o terceiro com esse tipo é PROIBIDO salvo pedido do usuário
 
-    10. PRIORIZE a diversidade de tipos para evitar fraquezas concentradas, a menos que o estilo solicitado exija o contrário.
+    10. PRIORIZE a diversidade de tipos para EVITAR fraquezas concentradas, a menos que o estilo solicitado exija o contrário. EVITE AO MAXIMO repetir tipos.
 
     11. PRIORIZE SEMPRE pokemons do jogo selecionado, focandi em escolhas criativas e mantendo o time majoritariamente com pokemons da região do jogo, a menos que o estilo solicitado exija o contrário.
 
