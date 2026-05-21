@@ -29,12 +29,12 @@ function Home() {
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-16 text-center">
-      <h1 className="text-4xl font-medium mb-4 text-white">Monte o seu time Pokemon perfeito!</h1>
+      <h1 className="text-2xl md:text-4xl font-medium mb-4 text-white">Monte o seu time Pokemon perfeito!</h1>
       <p className="text-base text-gray-400 mb-12 max-w-lg mx-auto">
         Descreva seu estilo de jogo e deixe a inteligência artificial sugerir o time ideal para você.
       </p>
 
-      <div className="grid grid-cols-3 gap-4 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
         {cards.map((card) => (
           <div
             key={card.rota}
