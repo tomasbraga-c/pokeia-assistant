@@ -462,6 +462,8 @@ def montar_system_prompt():
 
         11. Se solicitar Mega evoluções, sugira a forma mega.
 
+        12. - O campo "destaques" deve descrever as características de batalha do Pokémon em português, como "Extremamente rápido e poderoso no ataque especial" ou "Alta defesa e resistência". NUNCA coloque tipos no campo destaques.
+
         Responda APENAS com o JSON abaixo, sem texto antes ou depois:
 
         {
@@ -567,8 +569,14 @@ def sugerir_time(request: RequestSugestao):
                 temperature=0.7,
                 response_format={"type": "json_object"},
             )
+            
             texto_resposta = resposta_ia.choices[0].message.content
+            
             dados_ia = json.loads(texto_resposta)
+            if len(dados_ia.get("time", [])) != 6:
+                erro_validacao = f"time com {len(dados_ia.get('time', []))} Pokémons em vez de 6"
+                continue
+            
             nomes_time = [p["pokemon"] for p in dados_ia["time"]]
             erro_validacao = None
 
@@ -985,6 +993,11 @@ def chat(request: RequestChat):
             except json.JSONDecodeError:
                 erro_validacao = "JSON inválido após a tag [SUGERIR_TIME]"
                 tipo_erro = "json_invalido"
+                continue
+
+            if len(dados_ia.get("time", [])) != 6:
+                erro_validacao = f"time com {len(dados_ia.get('time', []))} Pokémons em vez de 6. Gere exatamente 6 Pokémons."
+                tipo_erro = "time_incompleto"
                 continue
 
             erro_validacao = None
