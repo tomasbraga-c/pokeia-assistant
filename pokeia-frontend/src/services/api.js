@@ -1,4 +1,4 @@
-const BASE_URL = 'http://localhost:8000'
+const BASE_URL = 'https://pokeia-assistant.onrender.com'
 
 export async function sugerirTime(dados) {
   const resposta = await fetch(`${BASE_URL}/sugerir-time`, {
