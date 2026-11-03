@@ -1,6 +1,16 @@
+# Variáveis de ambiente
 *.env
+.env
+
+# Python
 venv/
+.venv/
 __pycache__/
 *.pyc
 *.cpython-*.pyc
+
+# Ferramentas de IA (não devem ser versionadas)
 .claude/
+.claude.json
+CLAUDE.md
+.mcp.json
