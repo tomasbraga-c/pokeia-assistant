@@ -11,6 +11,8 @@ from fastapi.middleware.cors import CORSMiddleware
 load_dotenv()
 
 cliente_ia = Groq(api_key=os.getenv("GROQ_API_KEY"))
+MODELO_IA = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+ESFORCO_RACIOCINIO = os.getenv("GROQ_REASONING_EFFORT", "medium")  # low, medium ou high
 app = FastAPI()
 
 
@@ -560,9 +562,10 @@ def sugerir_time(request: RequestSugestao):
                 mensagens.append({"role": "user", "content": f"[INVALID] Time inválido: {erro_validacao}. Corrija e retorne apenas o JSON corrigido."})
 
             resposta_ia = cliente_ia.chat.completions.create(
-                model="meta-llama/llama-4-scout-17b-16e-instruct",
+                model=MODELO_IA,
                 messages=mensagens,
-                max_tokens=2300,
+                max_completion_tokens=8000,
+                reasoning_effort=ESFORCO_RACIOCINIO,
                 temperature=0.7,
                 response_format={"type": "json_object"},
             )
@@ -987,9 +990,10 @@ def chat(request: RequestChat):
                     mensagens.append({"role": "user", "content": f"Time inválido: {erro_validacao}. Corrija e retorne o time novamente com {TAG_SUGERIR}."})
 
             resposta_ia = cliente_ia.chat.completions.create(
-                model="meta-llama/llama-4-scout-17b-16e-instruct",
+                model=MODELO_IA,
                 messages=mensagens,
-                max_tokens=2300,
+                max_completion_tokens=8000,
+                reasoning_effort=ESFORCO_RACIOCINIO,
                 temperature=0.9
             )
 

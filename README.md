@@ -20,7 +20,7 @@
 
 O **PokeIA Assistant** é um assistente inteligente de montagem de times Pokémon que utiliza IA para sugerir times personalizados com base no jogo, estilo de jogo e preferências do usuário.
 
-A aplicação integra a **Groq API** com o modelo **LLaMA 4** para geração de sugestões, a **PokéAPI** para dados precisos de localização, tipos e evoluções, e oferece três funcionalidades principais:
+A aplicação integra a **Groq API** com o modelo **GPT-OSS 120B** para geração de sugestões, a **PokéAPI** para dados precisos de localização, tipos e evoluções, e oferece três funcionalidades principais:
 
 - **Sugestão de time** — informe o jogo e o estilo, a IA monta o time com movimentos, itens e localização de cada Pokémon
 - **Chat conversacional** — a IA guia o usuário com perguntas progressivas até montar o time ideal
