@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { sugerirTime } from '../services/api'
+import PokemonSprite from '../components/PokemonSprite'
 
 function SugerirTime() {
   const [form, setForm] = useState({
@@ -161,13 +162,7 @@ function SugerirTime() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
             {resultado.time_sugerido.time.map((pokemon) => (
               <div key={pokemon.pokemon} className="bg-gray-700 rounded-xl p-4 flex flex-col items-center text-center">
-                <img
-                  src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`}
-                  alt={pokemon.pokemon}
-                  className="w-20 h-20 object-contain"
-                  style={{ imageRendering: 'pixelated' }}
-                  onError={(e) => e.target.style.display = 'none'}
-                />
+                <PokemonSprite id={pokemon.id} alt={pokemon.pokemon} />
                 <p className="text-sm font-medium capitalize mt-1 text-white">{pokemon.pokemon}</p>
                 <p className="text-xs text-gray-400 mb-2">{pokemon.papel}</p>
                 <div className="flex flex-wrap gap-1 justify-center mb-2">

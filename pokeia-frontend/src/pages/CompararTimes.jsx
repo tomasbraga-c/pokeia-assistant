@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { compararTimes } from '../services/api'
+import PokemonSprite from '../components/PokemonSprite'
 
 function CompararTimes() {
   const [timeA, setTimeA] = useState('')
@@ -104,14 +105,7 @@ function CompararTimes() {
             {resultado.matchups.map((matchup) => (
               <div key={matchup.adversario} className="bg-gray-700 rounded-xl p-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  {sprites[matchup.adversario] && (
-                    <img
-                      src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${sprites[matchup.adversario]}.png`}
-                      alt={matchup.adversario}
-                      className="w-12 h-12 object-contain"
-                      style={{ imageRendering: 'pixelated' }}
-                    />
-                  )}
+                  <PokemonSprite id={sprites[matchup.adversario]} alt={matchup.adversario} className="w-12 h-12 shrink-0" />
                   <div>
                     <p className="text-sm font-medium capitalize text-white">{matchup.adversario}</p>
                     <div className="flex gap-1 mt-1 flex-wrap">

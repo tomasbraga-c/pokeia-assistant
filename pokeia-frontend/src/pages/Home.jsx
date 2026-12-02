@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import PokemonSprite from '../components/PokemonSprite'
 
 function Home() {
   const navigate = useNavigate()
@@ -8,21 +9,21 @@ function Home() {
       titulo: 'Sugerir time',
       descricao: 'Informe o jogo e estilo. A IA monta o time com movimentos, itens e localização.',
       rota: '/sugerir',
-      sprite: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/212.png',
+      spriteId: 212,
       cor: 'bg-purple-900'
     },
     {
       titulo: 'Chat interativo',
       descricao: 'Converse com a IA e monte seu time progressivamente através de perguntas.',
       rota: '/chat',
-      sprite: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png',
+      spriteId: 25,
       cor: 'bg-yellow-900'
     },
     {
       titulo: 'Comparar times',
       descricao: 'Insira dois times e descubra os melhores matchups e counters para cada batalha.',
       rota: '/comparar',
-      sprite: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/9.png',
+      spriteId: 9,
       cor: 'bg-blue-900'
     }
   ]
@@ -41,12 +42,9 @@ function Home() {
             onClick={() => navigate(card.rota)}
             className="bg-gray-800 border border-gray-700 rounded-xl p-8 text-left cursor-pointer hover:border-gray-500 transition-colors h-full"
           >
-            <img
-                src={card.sprite}
-                alt={card.titulo}
-                className="w-20 h-20 object-contain mb-3"
-                style={{ imageRendering: 'pixelated' }}
-            />
+            <div className="mb-3">
+              <PokemonSprite id={card.spriteId} alt={card.titulo} />
+            </div>
             <h3 className="text-base font-medium mb-2 text-white">{card.titulo}</h3>
             <p className="text-sm text-gray-400 leading-relaxed">{card.descricao}</p>
           </div>
