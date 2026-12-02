@@ -11,6 +11,7 @@ from app.data.pokemon_data import (
 from app.models.schemas import RequestChat
 from app.services.llm import (
     GROQ_MODEL,
+    GROQ_REASONING_EFFORT,
     TAG_SUGERIR,
     cliente_ia,
     montar_prompt_chat,
@@ -88,7 +89,8 @@ def chat(request: RequestChat):
             resposta_ia = cliente_ia.chat.completions.create(
                 model=GROQ_MODEL,
                 messages=mensagens,
-                max_tokens=2300,
+                max_completion_tokens=8000,
+                reasoning_effort=GROQ_REASONING_EFFORT,
                 temperature=0.9
             )
 

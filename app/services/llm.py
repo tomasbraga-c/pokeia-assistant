@@ -1,7 +1,7 @@
 """Cliente de IA (Groq) e construção dos prompts de sugestão e chat."""
 from groq import Groq
 
-from app.config import GROQ_API_KEY, GROQ_MODEL
+from app.config import GROQ_API_KEY, GROQ_MODEL, GROQ_REASONING_EFFORT
 from app.data.pokemon_data import (
     FAMILIA_INICIAL,
     FORMA_FINAL_INICIAL,

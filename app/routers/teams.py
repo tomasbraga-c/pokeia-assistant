@@ -11,6 +11,7 @@ from app.data.pokemon_data import (
 from app.models.schemas import RequestCompararTimes, RequestSugestao
 from app.services.llm import (
     GROQ_MODEL,
+    GROQ_REASONING_EFFORT,
     cliente_ia,
     montar_system_prompt,
     montar_user_prompt,
@@ -60,7 +61,8 @@ def sugerir_time(request: RequestSugestao):
             resposta_ia = cliente_ia.chat.completions.create(
                 model=GROQ_MODEL,
                 messages=mensagens,
-                max_tokens=2300,
+                max_completion_tokens=8000,
+                reasoning_effort=GROQ_REASONING_EFFORT,
                 temperature=0.7,
                 response_format={"type": "json_object"},
             )
